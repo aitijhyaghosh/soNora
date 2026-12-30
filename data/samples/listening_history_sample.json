@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "track_title": "Bohemian Rhapsody",
+      "artist_name": "Queen",
+      "timestamp": "2024-01-15T14:30:00Z",
+      "duration_ms": 354000,
+      "album_or_track_id": "track_12345",
+      "genre": "Rock",
+      "source_platform": "Spotify"
+    },
+    {
+      "track_title": "Blinding Lights",
+      "artist_name": "The Weeknd",
+      "timestamp": "2024-01-15T15:45:00Z",
+      "duration_ms": 200000,
+      "album_or_track_id": "track_67890",
+      "genre": "Pop",
+      "source_platform": "Spotify"
+    },
+    {
+      "track_title": "Hotel California",
+      "artist_name": "Eagles",
+      "timestamp": "2024-01-15T16:20:00Z",
+      "duration_ms": 391000,
+      "album_or_track_id": "track_11223",
+      "genre": "Rock",
+      "source_platform": "Apple Music"
+    },
+    {
+      "track_title": "Shape of You",
+      "artist_name": "Ed Sheeran",
+      "timestamp": "2024-01-15T17:00:00Z",
+      "duration_ms": 233000,
+      "album_or_track_id": "track_44556",
+      "genre": "Pop",
+      "source_platform": "Spotify"
+    },
+    {
+      "track_title": "Stairway to Heaven",
+      "artist_name": "Led Zeppelin",
+      "timestamp": "2024-01-15T17:45:00Z",
+      "duration_ms": 482000,
+      "album_or_track_id": "track_77889",
+      "genre": "Rock",
+      "source_platform": "YouTube Music"
+    }
+  ]
+}

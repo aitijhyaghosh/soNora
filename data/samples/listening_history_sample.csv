@@ -1,0 +1,11 @@
+track_title,artist_name,timestamp,duration_ms,album_or_track_id,genre,source_platform
+Bohemian Rhapsody,Queen,2024-01-15T14:30:00Z,354000,track_12345,Rock,Spotify
+Blinding Lights,The Weeknd,2024-01-15T15:45:00Z,200000,track_67890,Pop,Spotify
+Hotel California,Eagles,2024-01-15T16:20:00Z,391000,track_11223,Rock,Apple Music
+Shape of You,Ed Sheeran,2024-01-15T17:00:00Z,233000,track_44556,Pop,Spotify
+Stairway to Heaven,Led Zeppelin,2024-01-15T17:45:00Z,482000,track_77889,Rock,YouTube Music
+Uptown Funk,Bruno Mars,2024-01-15T18:30:00Z,270000,track_99001,Funk,Spotify
+Wonderwall,Oasis,2024-01-15T19:15:00Z,258000,track_22334,Britpop,Spotify
+Billie Jean,Michael Jackson,2024-01-15T20:00:00Z,294000,track_55667,Pop,Apple Music
+Sweet Child O Mine,Guns N' Roses,2024-01-15T20:45:00Z,356000,track_88990,Rock,Spotify
+Lose Yourself,Eminem,2024-01-15T21:30:00Z,326000,track_33445,Hip-Hop,YouTube Music

@@ -1,0 +1,14 @@
+[
+  {"genre":"Afrobeat","related_to":["Pop","R&B","Funk"],"description":"Rhythmic West African pop with layered percussion and bright melodies."},
+  {"genre":"Dream Pop","related_to":["Indie","Alternative","Pop"],"description":"Atmospheric, hazy pop built around texture and spacious vocals."},
+  {"genre":"House","related_to":["Electronic","Funk","Pop"],"description":"Four-on-the-floor dance music with looping grooves and movement."},
+  {"genre":"Bossa Nova","related_to":["Jazz","Folk","Pop"],"description":"Relaxed Brazilian songwriting with jazz harmony and syncopated rhythm."},
+  {"genre":"Neo-Soul","related_to":["Soul","R&B","Jazz"],"description":"Warm, modern soul with expressive vocals and adventurous harmony."},
+  {"genre":"Post-Rock","related_to":["Rock","Alternative","Folk"],"description":"Instrumental and expansive rock that grows from quiet details to wide dynamics."},
+  {"genre":"Dub Reggae","related_to":["Reggae","Electronic","Funk"],"description":"Bass-forward reggae shaped by echo, space and studio effects."},
+  {"genre":"Ambient","related_to":["Electronic","Folk","Jazz"],"description":"Slow-moving soundscapes for focus, rest and close listening."},
+  {"genre":"Afro-Cuban Jazz","related_to":["Jazz","Funk","Soul"],"description":"Improvisational jazz carried by layered Caribbean rhythms."},
+  {"genre":"Shoegaze","related_to":["Alternative","Indie","Rock"],"description":"Wall-of-sound guitars, soft vocals and immersive atmosphere."},
+  {"genre":"UK Garage","related_to":["Electronic","Hip-Hop","House"],"description":"Syncopated club music with swung drums, bass and clipped vocals."},
+  {"genre":"Contemporary Classical","related_to":["Classical","Ambient","Folk"],"description":"Modern composed music that blends acoustic detail with new textures."}
+]

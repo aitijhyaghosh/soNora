@@ -1,0 +1,50 @@
+"""Machine learning and metrics utilities for listening history."""
+
+from backend.app.ml.metrics import (
+    DIMENSION_FEATURES,
+    MIN_PLAYS,
+    STATUS_INSUFFICIENT,
+    STATUS_OK,
+    DimensionScore,
+    DiversityReport,
+    EntropyResult,
+    FeatureBreakdown,
+    ListeningStats,
+    MusicDNA,
+    RankedArtist,
+    RankedTrack,
+    Streak,
+    compute_streaks,
+    diversity_report,
+    listening_stats,
+    music_dna,
+    normalized_entropy,
+    shannon_entropy,
+)
+from backend.app.ml.models import (
+    ClusterMetric,
+    ClusterResult,
+    ProfileVector,
+    ProfileVocabularies,
+    ScaledProfileVectors,
+    build_profile_vector,
+    build_vocabularies,
+    cluster_profiles,
+    clustering_helper_metrics,
+    cosine_similarity,
+    elbow_silhouette_metrics,
+    profile_cosine_similarity,
+    scale_profile_vectors,
+)
+
+__all__ = [
+    "DIMENSION_FEATURES", "MIN_PLAYS", "STATUS_INSUFFICIENT", "STATUS_OK",
+    "DimensionScore", "DiversityReport", "EntropyResult", "FeatureBreakdown",
+    "ListeningStats", "MusicDNA", "RankedArtist", "RankedTrack", "Streak",
+    "compute_streaks", "diversity_report", "listening_stats", "music_dna",
+    "normalized_entropy", "shannon_entropy", "ClusterMetric", "ClusterResult",
+    "ProfileVector", "ProfileVocabularies", "ScaledProfileVectors",
+    "build_profile_vector", "build_vocabularies", "cluster_profiles",
+    "clustering_helper_metrics", "cosine_similarity", "elbow_silhouette_metrics",
+    "profile_cosine_similarity", "scale_profile_vectors",
+]
