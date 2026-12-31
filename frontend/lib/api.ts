@@ -45,11 +45,11 @@ async function describe(res: Response): Promise<string> {
   return `Request failed with status ${res.status}.`
 }
 
-async function request<T>(path: string, body?: unknown): Promise<T> {
+async function request<T>(path: string, body?: unknown, method?: 'GET' | 'POST' | 'DELETE'): Promise<T> {
   let res: Response
   try {
     res = await fetch(`${API_BASE}/api/v1${path}`, {
-      method: body === undefined ? 'GET' : 'POST',
+      method: method ?? (body === undefined ? 'GET' : 'POST'),
       // A Content-Type header on GET would force a CORS preflight for nothing.
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -58,6 +58,7 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
     throw new ApiError(`Cannot reach the SoNora API at ${API_BASE}. Check that the backend is running.`, null)
   }
   if (!res.ok) throw new ApiError(await describe(res), res.status)
+  if (res.status === 204) return undefined as T
   return (await res.json()) as T
 }
 
@@ -71,3 +72,5 @@ export const compareAnalyses = (left: string, right: string) =>
 export const exportAnalysis = (id: string) => request<ExportResponse>(`/analyses/${id}/export`)
 
 export const getRecommendations = (id: string) => request<RecommendationsResponse>(`/analyses/${id}/recommendations`)
+
+export const deleteAnalysis = (id: string) => request<void>(`/analyses/${id}`, undefined, 'DELETE')

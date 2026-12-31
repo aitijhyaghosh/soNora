@@ -10,7 +10,7 @@ import RecapView from '@/components/RecapView'
 import RecommendationsPanel from '@/components/RecommendationsPanel'
 import UploadPanel from '@/components/UploadPanel'
 import { EmptyState, ErrorBanner, Skeleton, Stat } from '@/components/ui'
-import { ApiError, getAnalysis } from '@/lib/api'
+import { ApiError, deleteAnalysis, getAnalysis } from '@/lib/api'
 import { displayName, formatNumber, formatWindow } from '@/lib/format'
 import type { AnalysisSummary, IngestAudit, ImportResponse } from '@/lib/types'
 
@@ -45,7 +45,7 @@ function OverviewSkeleton() {
 }
 
 export default function Dashboard() {
-  const [tab, setTab] = useState<Tab>('upload')
+  const [tab, setTab] = useState<Tab>('overview')
   const [profiles, setProfiles] = useState<StoredProfile[]>([])
   const [selected, setSelected] = useState<string | null>(null)
   const [cache, setCache] = useState<Record<string, AnalysisSummary>>({})
@@ -79,6 +79,25 @@ export default function Dashboard() {
     setSelected((s) => (s === id ? null : s))
     setError(`${message} It was removed from your list.`)
   }, [])
+
+  const removeSelected = useCallback(async () => {
+    if (!selected) return
+    const current = profiles.find((profile) => profile.id === selected)
+    const label = current ? displayName(current) : 'this analysis'
+    if (!window.confirm(`Delete ${label}? This permanently removes the stored analysis and its listening records.`)) return
+    try {
+      await deleteAnalysis(selected)
+      const remaining = profiles.filter((profile) => profile.id !== selected)
+      setProfiles(remaining)
+      setCache((items) => { const next = { ...items }; delete next[selected]; return next })
+      setAudits((items) => { const next = { ...items }; delete next[selected]; return next })
+      setSelected(remaining[0]?.id ?? null)
+      setTab('overview')
+      setError(null)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : 'Could not delete the analysis.')
+    }
+  }, [profiles, selected])
 
   const loadSelected = useCallback(async () => {
     if (!selected || cache[selected]) return
@@ -136,7 +155,7 @@ export default function Dashboard() {
               <p className="text-lg font-semibold text-plum">SoNora menu</p>
               <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="sonora-focus rounded-lg p-2 text-xl text-muted hover:bg-blush-soft">×</button>
             </div>
-            {profiles.length > 0 && <label className="mt-8 text-sm font-medium text-plum"><span className="mb-2 block text-xs uppercase tracking-[.12em] text-muted">Profile</span><select value={selected ?? ''} onChange={(e) => setSelected(e.target.value)} className="sonora-focus w-full rounded-xl border border-blush-border bg-blush-soft px-3 py-2.5 text-plum outline-none">{profiles.map((p) => <option key={p.id} value={p.id}>{displayName(p)}</option>)}</select></label>}
+            {profiles.length > 0 && <div className="mt-8"><label className="block text-sm font-medium text-plum"><span className="mb-2 block text-xs uppercase tracking-[.12em] text-muted">Profile</span><select value={selected ?? ''} onChange={(e) => setSelected(e.target.value)} className="sonora-focus w-full rounded-xl border border-blush-border bg-blush-soft px-3 py-2.5 text-plum outline-none">{profiles.map((p) => <option key={p.id} value={p.id}>{displayName(p)}</option>)}</select></label><button onClick={() => { setMenuOpen(false); void removeSelected() }} className="sonora-focus mt-3 text-xs font-medium text-muted transition hover:text-accent">Delete current profile</button></div>}
             <nav aria-label="Sections" className="mt-8 space-y-1">
               {TABS.map((item) => <button key={item.key} onClick={() => { setTab(item.key); setMenuOpen(false) }} aria-current={tab === item.key ? 'page' : undefined} className={`sonora-focus flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-medium transition ${tab === item.key ? 'bg-blush text-accent' : 'text-muted hover:bg-blush-soft hover:text-plum'}`}><span>{item.label}</span>{tab === item.key && <span>›</span>}</button>)}
             </nav>
@@ -179,9 +198,16 @@ export default function Dashboard() {
 
         {tab === 'overview' && analysis && (
           <>
-            <div>
-              <h1 className="text-3xl font-semibold tracking-tight text-plum">{displayName(analysis)}</h1>
-              <p className="text-sm text-muted">{formatWindow(analysis.window_start, analysis.window_end)} (UTC)</p>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[.16em] text-accent">Listening overview</p>
+                <h1 className="text-3xl font-semibold tracking-tight text-plum">{displayName(analysis)}</h1>
+                <p className="text-sm text-muted">{formatWindow(analysis.window_start, analysis.window_end)} (UTC)</p>
+              </div>
+              <div className="flex gap-2 print:hidden">
+                <button onClick={() => setTab('upload')} className="sonora-focus rounded-xl bg-accent px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-accent-strong">Upload</button>
+                <button onClick={() => void removeSelected()} className="sonora-focus rounded-xl border border-blush-border bg-white px-3.5 py-2 text-sm font-medium text-muted transition hover:border-pink-300 hover:bg-blush-soft hover:text-accent">Delete</button>
+              </div>
             </div>
             {audits[analysis.id] && <AuditBanner audit={audits[analysis.id]} />}
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">

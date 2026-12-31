@@ -123,6 +123,16 @@ def compare(
     return AnalysisComparison(left=left, right=right, similarity=similarity)
 
 
+@router.delete("/{analysis_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_analysis(analysis_id: UUID, db: Session = Depends(storage.get_db)) -> None:
+    """Permanently delete a stored analysis and its raw records."""
+    if not storage.delete_analysis(db, analysis_id):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Analysis {analysis_id} not found",
+        )
+
+
 @router.get("/{analysis_id}", response_model=AnalysisSummary)
 def get_analysis(analysis_id: UUID, db: Session = Depends(storage.get_db)) -> AnalysisSummary:
     """Return a stored analysis."""
